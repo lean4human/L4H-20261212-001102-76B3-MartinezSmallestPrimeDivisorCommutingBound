@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001102-76B3-MartinezSmallestPrimeDivisorCommutingBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite group and let $\\pi$ be a nonempty set of primes. Write $o(y)$ for the order of $y\\in G$, and let $G_\\pi$ consist of the elements $y\\in G$ for which every prime divisor of $o(y)$ lies in $\\pi$. Write $O_\\pi(G)$ for the largest normal subgroup of $G$ whose order has all its prime divisors in $\\pi$.\n\nFor every $x\\in G_\\pi\\setminus O_\\pi(G)$, let $q$ be the smallest prime divisor of $o(x)$. Does the proportion of $\\pi$-elements commuting with $x$ always satisfy the following bound?\n\n$$\n\\frac{|C_G(x)\\cap G_\\pi|}{|G_\\pi|}\\le \\frac{1}{q},\n\\qquad C_G(x)=\\{y\\in G:xy=yx\\}.\n$$",
+          "title": "Martínez’s smallest prime divisor question for commuting pi-elements",
+          "value": "An affirmative answer would refine the upper bound on the proportion of elements commuting with a fixed element by using the least prime divisor of that element’s order."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，$\\pi$ 为非空素数集合。对 $y\\in G$，用 $o(y)$ 表示 $y$ 的阶。令 $G_\\pi$ 为 $G$ 中所有阶的素因子均属于 $\\pi$ 的元素组成的集合，令 $O_\\pi(G)$ 为 $G$ 中阶的所有素因子均属于 $\\pi$ 的最大正规子群。\n\n对每个 $x\\in G_\\pi\\setminus O_\\pi(G)$，令 $q$ 为 $o(x)$ 的最小素因子。与 $x$ 交换的元素占 $G_\\pi$ 的比例是否总是满足下列上界？\n\n$$\n\\frac{|C_G(x)\\cap G_\\pi|}{|G_\\pi|}\\le \\frac{1}{q},\n\\qquad C_G(x)=\\{y\\in G:xy=yx\\}.\n$$",
+          "title": "马丁内斯关于交换比例上界的最小素因子问题",
+          "value": "肯定的答案将用固定元素阶的最小素因子，改进与该元素交换的比例上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Martínez"
+        ],
+        "locator": "Page two of the introduction, final sentence of the paragraph immediately after Theorem B. Theorem A on the same page gives the hypotheses.",
+        "path": "README.md",
+        "prior_credit": "Juan Martínez proved Theorem A and asked whether its bound can be sharpened using the smallest prime divisor of the order of the fixed element.",
+        "revision": "286da99739ac464373f0913a3dca2f561b54c5cd",
+        "sha256": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf"
+      },
+      "state": "preparing",
+      "target_digest": "478d1242af5f10ca5b12a22b9bf8169e1c56e2c5bcc17aedf8e93801d7b21ade"
+    }
+  }
 }
