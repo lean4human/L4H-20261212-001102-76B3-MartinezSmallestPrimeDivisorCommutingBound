@@ -24,6 +24,30 @@
           "value": "肯定的答案将用固定元素阶的最小素因子，改进与该元素交换的比例上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity supplies positivity of the counting denominator and is excluded as a fixed element by subgroup membership. An eligible element has order greater than one. Groups with no eligible elements satisfy the implication vacuously.",
+        "correspondence": {
+          "conclusion": "For every eligible element, the rational proportion of all prime-set elements that commute with it is at most the reciprocal of the least prime divisor of its order.",
+          "correspondence": "The Lean target quantifies over the same data, expresses the least divisor by existence, divisibility and minimality, and forms the fraction from the cardinalities specified by the source.",
+          "definitions": "The element set is defined by prime support of element orders. The normal core is the supremum of normal subgroups whose orders have only primes from the designated set. The singleton centralizer gives the elements commuting with the fixed element.",
+          "hypotheses": "The hypotheses are inherited from Theorem A on page two. They apply to a finite group, a nonempty set of primes and a member of the prime-element set outside the normal core.",
+          "reviewer": "site-review-vpxtVglPSbfrgP1HuAtCUvWHh9C5gDHie6c3oIH1f9k",
+          "scope": "This is the independent least-prime question on page two. Martínez’s page sixteen question about the greatest prime divisor has its own Lean4Human entry and counterexample.",
+          "source_statement": "The final sentence of the paragraph following Theorem B on page two of the February 2024 arXiv revision explicitly asks whether Theorem A holds with the smallest prime dividing the order of the fixed element."
+        },
+        "dependencies": "The source dependencies are Theorem A and the following question on page two and the conjugation fixed point interpretation on page four. The Lean target imports Mathlib for groups, orders, subgroups, centralizers, finite cardinalities and rational numbers.",
+        "domains": "The ambient type carries a finite group structure and represents arbitrary finite groups up to isomorphism. Prime sets are subsets of the natural numbers and may be infinite. The two subtype cardinalities are finite and their ratio is rational.",
+        "evidence": {
+          "audit_sha256": "b4e252d370db6723de4f949e9567d3be134cf4a034b54b769fafd5557f077e50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51e610b81319512f7f8c8fe0939e6193c6fe6951b47254f9e93b2607bca9d45f"
+        },
+        "nonvacuity": "A transposition in the symmetric group on three letters is eligible when the chosen set consists of the prime two. Its normal two-core is trivial and the commuting fraction equals one half.",
+        "preparer": "site-publication-286da99739ac464373f0913a3dca2f561b54c5cd",
+        "reviewer": "site-review-vpxtVglPSbfrgP1HuAtCUvWHh9C5gDHie6c3oIH1f9k",
+        "source_sha256": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf",
+        "target_digest": "478d1242af5f10ca5b12a22b9bf8169e1c56e2c5bcc17aedf8e93801d7b21ade"
+      },
       "source": {
         "authors": [
           "Juan Martínez"
@@ -34,7 +58,7 @@
         "revision": "286da99739ac464373f0913a3dca2f561b54c5cd",
         "sha256": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "478d1242af5f10ca5b12a22b9bf8169e1c56e2c5bcc17aedf8e93801d7b21ade"
     }
   }
