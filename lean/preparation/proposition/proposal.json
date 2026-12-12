@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite group and let $\\pi$ be a nonempty set of primes.",
+      "id": "finite-group-and-prime-set",
+      "lean_fragment": "  ∀ (G : Type) [Group G] [Finite G],\n    ∀ π : Set ℕ, (∀ p : ℕ, p ∈ π → p.Prime) → π.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $o(y)$ for the order of $y\\in G$, and let $G_\\pi$ consist of the elements $y\\in G$ for which every prime divisor of $o(y)$ lies in $\\pi$.",
+      "id": "element-order-and-prime-support",
+      "lean_fragment": "      let piElements : Set G :=\n        {y | ∀ p : ℕ, p.Prime → p ∣ orderOf y → p ∈ π}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $O_\\pi(G)$ for the largest normal subgroup of $G$ whose order has all its prime divisors in $\\pi$.",
+      "id": "largest-normal-prime-subgroup",
+      "lean_fragment": "      let piCore : Subgroup G :=\n        sSup {N : Subgroup G | N.Normal ∧ (∀ p : ℕ, p.Prime → p ∣ Nat.card N → p ∈ π)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $x\\in G_\\pi\\setminus O_\\pi(G)$, let $q$ be the smallest prime divisor of $o(x)$.",
+      "id": "eligible-element-and-least-order-prime",
+      "lean_fragment": "      ∀ x : G, x ∈ piElements → x ∉ piCore →\n        ∃ q : ℕ, q.Prime ∧ q ∣ orderOf x ∧\n          (∀ p : ℕ, p.Prime → p ∣ orderOf x → q ≤ p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{|C_G(x)\\cap G_\\pi|}{|G_\\pi|}\\le \\frac{1}{q},\n\\qquad C_G(x)=\\{y\\in G:xy=yx\\}.\n$$",
+      "id": "fixed-element-commuting-fraction",
+      "lean_fragment": "          (Nat.card {y : G // y ∈ piElements ∧ y ∈ Subgroup.centralizer ({x} : Set G)} : ℚ) /\n            (Nat.card {y : G // y ∈ piElements} : ℚ) ≤ 1 / (q : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\pi$ may be infinite. The identity lies in both $G_\\pi$ and $O_\\pi(G)$, so $|G_\\pi|>0$ and each admissible $x$ has $o(x)>1$.",
+      "id": "identity-and-positivity",
+      "lean_fragment": "    ∀ π : Set ℕ, (∀ p : ℕ, p ∈ π → p.Prime) → π.Nonempty →\n      let piElements : Set G :=\n        {y | ∀ p : ℕ, p.Prime → p ∣ orderOf y → p ∈ π}\n      let piCore : Subgroup G :=\n        sSup {N : Subgroup G | N.Normal ∧ (∀ p : ℕ, p.Prime → p ∣ Nat.card N → p ∈ π)}\n      ∀ x : G, x ∈ piElements → x ∉ piCore →\n        ∃ q : ℕ, q.Prime ∧ q ∣ orderOf x ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-286da99739ac464373f0913a3dca2f561b54c5cd",
+  "reading": {
+    "en": {
+      "contribution": "The formulation identifies the admissible fixed elements using the largest normal subgroup with the prescribed prime support. It then states the proposed bound using the least prime divisor of each eligible element’s order.",
+      "credit": "Juan Martínez proved Theorem A and posed the least-order-prime question in the final sentence of the paragraph after Theorem B in the introduction to the February 2024 arXiv revision.",
+      "motivation": "Theorem A bounds the proportion of prime-set elements commuting with a fixed element by the reciprocal of the least prime in the whole set. The question asks whether the reciprocal of the least prime divisor of the fixed element’s order is an upper bound.",
+      "statement": "Let $G$ be a finite group and let $\\pi$ be a nonempty set of primes. Write $o(y)$ for the order of $y\\in G$, and let $G_\\pi$ consist of the elements $y\\in G$ for which every prime divisor of $o(y)$ lies in $\\pi$. Write $O_\\pi(G)$ for the largest normal subgroup of $G$ whose order has all its prime divisors in $\\pi$.\n\nFor every $x\\in G_\\pi\\setminus O_\\pi(G)$, let $q$ be the smallest prime divisor of $o(x)$. Does the proportion of $\\pi$-elements commuting with $x$ always satisfy the following bound?\n\n$$\n\\frac{|C_G(x)\\cap G_\\pi|}{|G_\\pi|}\\le \\frac{1}{q},\n\\qquad C_G(x)=\\{y\\in G:xy=yx\\}.\n$$",
+      "title": "Martínez’s smallest prime divisor question for commuting pi-elements"
+    },
+    "zh": {
+      "contribution": "形式化按元素阶的素因子确定计数集合，并把阶的素因子均在指定集合内的最大正规子群之外的元素作为考察对象。它逐一要求每个适用元素满足以自身阶的最小素因子倒数给出的上界。",
+      "credit": "胡安·马丁内斯证明了定理 A，并在二〇二四年二月的 arXiv 修订版引言中，于紧接定理 B 的段落末句提出了最小素因子问题。",
+      "motivation": "定理 A 用所选素数集合最小元的倒数约束与固定元素交换的比例。原问题询问，能否改用该元素阶的最小素因子的倒数作为上界。",
+      "statement": "设 $G$ 为有限群，$\\pi$ 为非空素数集合。对 $y\\in G$，用 $o(y)$ 表示 $y$ 的阶。令 $G_\\pi$ 为 $G$ 中所有阶的素因子均属于 $\\pi$ 的元素组成的集合，令 $O_\\pi(G)$ 为 $G$ 中阶的所有素因子均属于 $\\pi$ 的最大正规子群。\n\n对每个 $x\\in G_\\pi\\setminus O_\\pi(G)$，令 $q$ 为 $o(x)$ 的最小素因子。与 $x$ 交换的元素占 $G_\\pi$ 的比例是否总是满足下列上界？\n\n$$\n\\frac{|C_G(x)\\cap G_\\pi|}{|G_\\pi|}\\le \\frac{1}{q},\n\\qquad C_G(x)=\\{y\\in G:xy=yx\\}.\n$$",
+      "title": "马丁内斯关于交换比例上界的最小素因子问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001102-76B3-MartinezSmallestPrimeDivisorCommutingBound",
+  "review_scope": {
+    "boundary_cases": "The identity supplies positivity of the counting denominator and is excluded as a fixed element by subgroup membership. An eligible element has order greater than one. Groups with no eligible elements satisfy the implication vacuously.",
+    "correspondence": {
+      "conclusion": "For every eligible element, the rational proportion of all prime-set elements that commute with it is at most the reciprocal of the least prime divisor of its order.",
+      "correspondence": "The Lean target quantifies over the same data, expresses the least divisor by existence, divisibility and minimality, and forms the fraction from the cardinalities specified by the source.",
+      "definitions": "The element set is defined by prime support of element orders. The normal core is the supremum of normal subgroups whose orders have only primes from the designated set. The singleton centralizer gives the elements commuting with the fixed element.",
+      "hypotheses": "The hypotheses are inherited from Theorem A on page two. They apply to a finite group, a nonempty set of primes and a member of the prime-element set outside the normal core.",
+      "reviewer": "site-review-vpxtVglPSbfrgP1HuAtCUvWHh9C5gDHie6c3oIH1f9k",
+      "scope": "This is the independent least-prime question on page two. Martínez’s page sixteen question about the greatest prime divisor has its own Lean4Human entry and counterexample.",
+      "source_statement": "The final sentence of the paragraph following Theorem B on page two of the February 2024 arXiv revision explicitly asks whether Theorem A holds with the smallest prime dividing the order of the fixed element."
+    },
+    "dependencies": "The source dependencies are Theorem A and the following question on page two and the conjugation fixed point interpretation on page four. The Lean target imports Mathlib for groups, orders, subgroups, centralizers, finite cardinalities and rational numbers.",
+    "domains": "The ambient type carries a finite group structure and represents arbitrary finite groups up to isomorphism. Prime sets are subsets of the natural numbers and may be infinite. The two subtype cardinalities are finite and their ratio is rational.",
+    "nonvacuity": "A transposition in the symmetric group on three letters is eligible when the chosen set consists of the prime two. Its normal two-core is trivial and the commuting fraction equals one half.",
+    "preparer": "site-publication-286da99739ac464373f0913a3dca2f561b54c5cd",
+    "reviewer": "site-review-vpxtVglPSbfrgP1HuAtCUvWHh9C5gDHie6c3oIH1f9k",
+    "source_sha256": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf",
+    "target_digest": "478d1242af5f10ca5b12a22b9bf8169e1c56e2c5bcc17aedf8e93801d7b21ade"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Martínez"
+    ],
+    "locator": "Page two of the introduction, final sentence of the paragraph immediately after Theorem B. Theorem A on the same page gives the hypotheses.",
+    "path": "README.md",
+    "prior_credit": "Juan Martínez proved Theorem A and asked whether its bound can be sharpened using the smallest prime divisor of the order of the fixed element.",
+    "revision": "286da99739ac464373f0913a3dca2f561b54c5cd",
+    "sha256": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf"
+  },
+  "source_digest": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf",
+  "sources": {
+    "README.md": {
+      "sha256": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [Group G] [Finite G],\n    ∀ π : Set ℕ, (∀ p : ℕ, p ∈ π → p.Prime) → π.Nonempty →\n      let piElements : Set G :=\n        {y | ∀ p : ℕ, p.Prime → p ∣ orderOf y → p ∈ π}\n      let piCore : Subgroup G :=\n        sSup {N : Subgroup G | N.Normal ∧ (∀ p : ℕ, p.Prime → p ∣ Nat.card N → p ∈ π)}\n      ∀ x : G, x ∈ piElements → x ∉ piCore →\n        ∃ q : ℕ, q.Prime ∧ q ∣ orderOf x ∧\n          (∀ p : ℕ, p.Prime → p ∣ orderOf x → q ≤ p) ∧\n          (Nat.card {y : G // y ∈ piElements ∧ y ∈ Subgroup.centralizer ({x} : Set G)} : ℚ) /\n            (Nat.card {y : G // y ∈ piElements} : ℚ) ≤ 1 / (q : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "478d1242af5f10ca5b12a22b9bf8169e1c56e2c5bcc17aedf8e93801d7b21ade"
+  },
+  "target_id": "proposition"
+}

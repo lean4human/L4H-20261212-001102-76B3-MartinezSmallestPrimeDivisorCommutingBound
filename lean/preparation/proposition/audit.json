@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime set can be infinite. A singleton is also permitted, in which case every prime divisor of an eligible order is that single prime.",
+      "clause": "finite-group-and-prime-set",
+      "conclusion": "For each such pair the bound is required for every eligible element. The chosen divisor will depend on the order of that element.",
+      "definitions": "The Group and Finite instances describe the ambient finite group, and Set of natural numbers represents the prime set.",
+      "dependencies": "The group axioms, finiteness predicate, natural-number primality and set nonemptiness are the ambient Mathlib notions.",
+      "hypotheses": "Membership in the prime set implies primality, and a separate nonemptiness premise supplies a least member for the comparison with Theorem A.",
+      "nonvacuity": "Finite groups and nonempty prime sets occur with eligible elements, such as a transposition in the symmetric group on three letters with the prime two.",
+      "quantifiers": "The proposition ranges over every finite group and every nonempty set of natural-number primes.",
+      "scope_and_credit": "Martínez supplies this domain in Theorem A on page two of the fixed introduction, which his subsequent question explicitly invokes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has order one and therefore passes the prime-divisor test vacuously for every prime set.",
+      "clause": "element-order-and-prime-support",
+      "conclusion": "The same set controls eligibility for the fixed element and the population counted by both cardinalities in the ratio.",
+      "definitions": "The orderOf function gives the element order. The set comprehension retains exactly the elements whose order has all prime factors in the prime set.",
+      "dependencies": "This set comprehension uses Mathlib element order, natural-number divisibility and primality.",
+      "hypotheses": "Finiteness of the ambient group gives finite element orders. Divisibility and primality jointly restrict the membership test to prime divisors.",
+      "nonvacuity": "The identity belongs to the set, and a transposition of order two in the symmetric group on three letters supplies a nonidentity member for the prime two.",
+      "quantifiers": "Membership is defined for each element of the ambient group and tests every natural-number prime dividing its order.",
+      "scope_and_credit": "Page two introduces the set of all prime-set elements. The Lean definition spells out the standard element-order convention used there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup belongs to the family. If the entire group qualifies, the core is the entire group and there are no eligible fixed elements.",
+      "clause": "largest-normal-prime-subgroup",
+      "conclusion": "The Lean supremum represents the normal prime-set core in Theorem A and provides the subgroup from which the fixed element is excluded.",
+      "definitions": "A product of two normal subgroups in the family is normal and has order equal to the product of their orders divided by the order of their intersection. Its prime divisors stay in the designated set. The subgroup lattice is finite, so the supremum is the largest member of the family.",
+      "dependencies": "Mathlib subgroup normality, subgroup order and the complete lattice of subgroups provide the formal objects. The finite product fact identifies the supremum with the stated core.",
+      "hypotheses": "The ambient group is finite. Each candidate is normal in that group and has all prime divisors of its cardinality in the chosen set.",
+      "nonvacuity": "In the symmetric group on three letters, a transposition lies outside the normal two-core because the three transpositions are conjugate and together generate the group.",
+      "quantifiers": "The supremum ranges over all subgroups, with both normality and the prime-support test on each subgroup order.",
+      "scope_and_credit": "The question inherits the standard core notation from Martínez’s Theorem A on page two. The finite subgroup formulation makes that notation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The element order is greater than one, so it has at least one prime divisor. All such divisors belong to the given prime set.",
+      "clause": "eligible-element-and-least-order-prime",
+      "conclusion": "The reciprocal uses the least prime dividing the selected element order, exactly the change requested by Martínez.",
+      "definitions": "Prime q divides the order, and the comparison requiring q to be at most each prime divisor makes it the unique least prime divisor.",
+      "dependencies": "The least divisor is expressed using primality, divisibility and the natural-number order. No choice of a particular prime-finding function is imposed.",
+      "hypotheses": "The fixed element is a prime-set element outside the normal prime-set core. The latter condition excludes the identity.",
+      "nonvacuity": "The least divisor can differ from the least prime in the set. In the alternating group on five letters, a five-cycle is eligible for the set consisting of two and five, and its least order prime is five.",
+      "quantifiers": "For every element in the prime-element set and outside the core, the existential prime is constrained by a comparison with every prime divisor of the element order.",
+      "scope_and_credit": "The final sentence after Theorem B on page two explicitly requests the least divisor. The page sixteen question instead asks for the greatest divisor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator contains the identity and is positive. The reciprocal also has positive denominator because the chosen divisor is prime.",
+      "clause": "fixed-element-commuting-fraction",
+      "conclusion": "Both cardinalities are cast to rational numbers before division. The required inequality is an upper bound by the reciprocal of the least order prime.",
+      "definitions": "Membership in the centralizer of the singleton means commuting with its sole element. Intersecting with the prime-element set yields the numerator, and the full prime-element set yields the denominator.",
+      "dependencies": "The calculation uses finite subtype cardinalities, Mathlib singleton centralizers and rational division. Page four identifies the ratio with the fixed point ratio for conjugation.",
+      "hypotheses": "The ratio is taken for a prime-set element outside the normal core, with the reciprocal determined by its least prime divisor.",
+      "nonvacuity": "A transposition in the symmetric group on three letters at the prime two yields two centralizing elements among four prime-set elements, so equality is possible.",
+      "quantifiers": "The fixed element is universally quantified through the preceding hypotheses, and the two subtypes count elements for that same fixed instance.",
+      "scope_and_credit": "Martínez’s Theorem A supplies the fixed-element ratio on page two. The question preserves that observable and changes the prime in its reciprocal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the group is trivial or equals its core, the element implication is vacuous for that group. The empty prime set is excluded by the original domain.",
+      "clause": "identity-and-positivity",
+      "conclusion": "The fact that eligible orders exceed one makes a least prime divisor available. The identity guarantees that the left denominator is positive.",
+      "definitions": "The identity has order one and belongs to every subgroup, so it belongs both to the prime-element set and to the designated normal core.",
+      "dependencies": "The argument uses the order of the identity, subgroup identity membership, finiteness of element orders and existence of a prime divisor of integers greater than one.",
+      "hypotheses": "The prime set may be infinite and remains nonempty. Positivity of the two denominators follows from the earlier definitions and eligibility.",
+      "nonvacuity": "The hypotheses are inhabited by a transposition in the symmetric group on three letters for the prime two, even though some groups have an empty eligible set.",
+      "quantifiers": "The denominator is positive for every admitted group and prime set. The order condition applies to each element satisfying both eligibility premises.",
+      "scope_and_credit": "The README states the boundary consequences of the definitions underlying Theorem A. They add no separate restriction to Martínez’s question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51e610b81319512f7f8c8fe0939e6193c6fe6951b47254f9e93b2607bca9d45f",
+  "repository": "lean4human/L4H-20261212-001102-76B3-MartinezSmallestPrimeDivisorCommutingBound",
+  "reviewer_operation": "site-review-vpxtVglPSbfrgP1HuAtCUvWHh9C5gDHie6c3oIH1f9k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the complete final question after Theorem B on page two of the fixed arXiv revision together with every inherited hypothesis and the fixed-element fraction in Theorem A. The frozen manuscript, bilingual publication text and Lean target agree on prime-element membership, exclusion from the normal core, the least prime divisor of the element order and the reciprocal upper bound. The source’s largest-divisor question and the restricted Theorem B are related statements with their own scopes.",
+  "source_digest": "6dd2ada538cee3de94f5637487f6e60e8defd6489a9a36544a7c820cdf148fbf",
+  "target_id": "proposition"
+}
